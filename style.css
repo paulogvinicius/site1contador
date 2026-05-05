@@ -1,0 +1,891 @@
+/* Variáveis atualizadas */
+:root {
+    --primary-orange: #FF6600; 
+    --header-green: #2d4433; /* Cor exata do fundo da imagem */
+    --primary-orange: #FF6600; /* Laranja da sua marca */
+    --orange-gradient: linear-gradient(135deg, #FF6600 0%, #FF9933 100%);
+    --text-dark: #333;
+    --text-light: #666;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* header nav */
+
+.main-header {
+    background-color: #ffffff;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding-left: 70px;
+    padding-right: 70px;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    max-height: 50px;
+}
+
+/* Menu Minimalista */
+.nav-menu ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #ff6600; /* Destaque em Laranja */
+}
+
+/* Botão Estilo SaaS */
+.btn-header {
+    background-color: #ff6600; /* Cor Laranja corrigida */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2);
+}
+
+.btn-header:hover {
+    background-color: #e65c00;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 102, 0, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; /* Ideal implementar um menu hamburguer aqui */
+    }
+}
+
+/* hero */
+
+.hero {
+    height: 100vh;
+    width: 100%;
+    background-image: url('images/banner01.png');
+    
+    /* SOLUÇÃO AQUI */
+    background-repeat: no-repeat;  /* Impede a duplicação */
+    background-size: cover;       /* Faz a imagem cobrir toda a área sem distorcer */
+    background-position: center;  /* Centraliza a imagem */
+    
+    padding-left: 500px; /* Cuidado: esse padding fixo pode quebrar no mobile */
+    display: flex;       /* Recomendado para alinhar o conteúdo */
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente o texto e a imagem */
+    justify-content: space-between; /* Empurra o texto para a esquerda e a imagem para a direita */
+    gap: 50px; /* Espaço entre o texto e a imagem */
+}
+
+.hero-text {
+    flex: 1; /* Ocupa metade do espaço */
+    max-width: 550px;
+}
+
+.hero-text h3 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.hero-text h3 strong {
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.hero-text h1 {
+    font-size: 3rem; /* Título grande */
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+/* Estilização do Botão (conforme sua imagem e cor desejada) */
+.btn-main {
+    display: inline-block;
+    background: var(--orange-gradient); /* Gradiente laranja */
+    color: white;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+}
+
+.hero-image-wrapper {
+    flex: 1; /* Ocupa a outra metade */
+    display: flex;
+    justify-content: flex-end; /* Alinha a imagem à direita do wrapper */
+    position: relative;
+}
+
+.hero-man-image {
+    max-width: 100%; /* Imagem responsiva */
+    height: auto;
+    /* Adiciona a sombra suave e a borda arredondada como na referência */
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+}
+
+/* Responsividade para Mobile */
+@media (max-width: 992px) {
+    .hero-content {
+        flex-direction: column-reverse; /* Imagem em cima, texto embaixo no celular */
+        text-align: center;
+        gap: 30px;
+    }
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+    .hero-image-wrapper {
+        justify-content: center;
+    }
+}
+
+/* banner cta */
+
+.banner-cta {
+    background-color: #ff6600; /* Laranja da sua marca */
+    padding: 80px 0; /* Aumenta a altura da faixa */
+    text-align: center;
+    color: white;
+}
+
+.banner-cta h2 {
+    font-size: 2.5rem; /* Tamanho grande para o título */
+    text-transform: uppercase; /* Deixa tudo em maiúsculo se desejar */
+    line-height: 1.2;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.banner-cta h2 strong {
+    font-size: 4rem; /* "Negócio" fica bem maior e em negrito */
+    font-weight: 900;
+    display: block; /* Força a quebra de linha */
+    margin: 10px 0;
+}
+
+.btn-dark {
+    background-color: #2d4433; /* Mantém o verde escuro ou use preto/cinza chumbo */
+    color: white;
+    padding: 15px 50px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: inline-block;
+    transition: background 0.3s ease;
+}
+
+.btn-dark:hover {
+    background-color: #1a2a1d;
+    transform: scale(1.05);
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 768px) {
+    .banner-cta h2 { font-size: 1.8rem; }
+    .banner-cta h2 strong { font-size: 2.8rem; }
+}
+
+/* stats */
+
+.stats {
+    padding: 80px 0;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.stats h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+    color: #1a1a1a;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 30px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-desc {
+    font-size: 1.1rem;
+    color: #444;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 3.5rem; /* Número bem grande e impactante */
+    font-weight: 900;
+    color: #ff6600; /* Laranja da marca */
+    line-height: 1;
+    margin: 10px 0;
+}
+
+.stat-unit {
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Responsividade para tablet e celular */
+@media (max-width: 992px) {
+    .stats-grid {
+        grid-template-columns: 1fr; /* Empilha em telas menores */
+        gap: 50px;
+    }
+    
+    .stat-number {
+        font-size: 2.8rem;
+    }
+}
+
+/* services */
+
+.services-grid-dark {
+    padding: 80px 0;
+    background-color: #fcfcfc; /* Fundo claro para destacar os ícones */
+    text-align: center;
+}
+
+.services-grid-dark h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+    color: #1a1a1a;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+    gap: 40px 60px; /* Espaço entre linhas e colunas */
+    text-align: left; /* Texto dos itens alinhado à esquerda */
+    margin-bottom: 50px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start; /* Alinha ícone ao topo do texto */
+    gap: 20px;
+}
+
+.benefit-icon {
+    width: 60px; /* Ajuste o tamanho conforme as imagens originais */
+    height: auto;
+    flex-shrink: 0; /* Impede o ícone de amassar */
+}
+
+.benefit-text h3 {
+    font-size: 1.4rem;
+    color: #2d4433; /* Tom escuro elegante */
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.benefit-text p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+.benefits-action {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Responsividade para Celular */
+@media (max-width: 768px) {
+    .benefits-grid {
+        grid-template-columns: 1fr; /* Uma coluna no mobile */
+        gap: 30px;
+    }
+    
+    .services-grid-dark h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Vantagens */ 
+
+.advantages {
+    padding: 100px 0;
+    background-color: #fff;
+    text-align: center;
+}
+
+.advantages h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    color: #1a1a1a;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dois cards por linha */
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.advantage-card {
+    /* Gradiente laranja escuro para um ar sofisticado */
+    background: linear-gradient(145deg, #ff6600 0%, #331500 100%);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.advantage-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Detalhe decorativo (fita) no topo do card conforme a imagem */
+.advantage-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 30px;
+    width: 25px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 50% 85%, 0% 100%);
+}
+
+.card-icon {
+    display: flex;
+    justify-content: flex-end; /* Ícone alinhado à direita */
+    margin-bottom: 20px;
+}
+
+.card-icon img {
+    width: 80px; /* Tamanho do ícone 3D */
+    height: auto;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+.advantage-card h3 {
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.advantage-card p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Responsividade */
+@media (max-width: 850px) {
+    .advantages-grid {
+        grid-template-columns: 1fr; /* Empilha no mobile */
+        padding: 0 20px;
+    }
+}
+
+/* imposto */
+
+.section-tax-simulator {
+    position: relative;
+    padding: 60px 0;
+    background-image: url('images/background-office.jpg'); /* Substitua pela sua imagem de escritório */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efeito Parallax opcional */
+    color: white;
+    overflow: hidden;
+}
+
+/* Camada Laranja Transparente */
+.section-tax-simulator .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 102, 0, 0.85); /* Laranja da marca com 85% de opacidade */
+    z-index: 1;
+}
+
+.tax-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.tax-icon img {
+    width: 120px; /* Tamanho do ícone conforme a referência */
+    height: auto;
+    filter: brightness(0) invert(1); /* Deixa o ícone totalmente branco se for escuro */
+}
+
+.tax-text {
+    max-width: 700px;
+}
+
+.tax-text h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -0.5px;
+}
+
+.tax-text p {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .tax-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 20px;
+    }
+    
+    .tax-icon img {
+        width: 80px;
+    }
+    
+    .tax-text h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* simulador */
+
+.simulator {
+    padding: 100px 0;
+    background-color: #ffffff;
+}
+
+.simulator-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+}
+
+.simulator-header h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.simulator-header p {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+.simulator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.simulator-info h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.simulator-info h3 span {
+    color: #ff6600; /* Laranja da sua marca */
+    display: block;
+}
+
+.simulator-info p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Formulário Estilo SaaS Premium */
+.simulator-form {
+    background: #fcfcfc;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #ff6600;
+    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.1);
+}
+
+.btn-simulator {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.btn-simulator:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 102, 0, 0.3);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .simulator-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .simulator-info {
+        text-align: center;
+    }
+}
+
+/* clientes */
+
+.clients {
+    padding: 80px 0;
+    background-color: #fff;
+    text-align: center;
+}
+
+.clients h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 60px;
+}
+
+.clients-slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* Garante que as logos quebrem linha no mobile */
+    gap: 60px;
+}
+
+.client-logo {
+    max-width: 200px;
+    filter: grayscale(100%); /* Deixa as logos em PB para um look premium */
+    opacity: 0.6;
+    transition: all 0.4s ease;
+}
+
+.client-logo:hover {
+    filter: grayscale(0%); /* Volta a cor original no hover */
+    opacity: 1;
+    transform: scale(1.05); /* Leve zoom ao passar o mouse */
+}
+
+.client-logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .clients-slider {
+        gap: 30px;
+    }
+    
+    .client-logo {
+        max-width: 150px;
+    }
+}
+
+/* Faq */ 
+
+.faq {
+    padding: 100px 0;
+    background-color: #1a1a1a; /* Fundo escuro conforme a referência */
+    color: white;
+}
+
+.faq h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+}
+
+.faq-list {
+    max-width: 900px;
+    margin: 0 auto 50px;
+}
+
+details {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Estilo da pergunta */
+summary {
+    list-style: none; /* Remove a seta padrão */
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Seta personalizada (triângulo da imagem) */
+summary::before {
+    content: "▶";
+    font-size: 0.8rem;
+    color: #ff6600; /* Seu laranja */
+    transition: transform 0.3s ease;
+}
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Texto da resposta */
+details p {
+    margin-top: 15px;
+    padding-left: 28px;
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.faq-action {
+    display: flex;
+    justify-content: center;
+}
+
+/* Reutilizando seu botão laranja premium */
+.faq .btn-main {
+    background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+    padding: 15px 50px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.faq .btn-main:hover {
+    transform: scale(1.05);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .faq h2 { font-size: 2rem; }
+    summary { font-size: 1rem; }
+}
+
+/* footer */
+
+.main-footer {
+    background-color: #ffffff;
+    padding: 80px 0 0;
+    border-top: 1px solid #eee;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 60px;
+}
+
+.footer-logo {
+    max-width: 180px;
+    margin-bottom: 25px;
+}
+
+/* Ícones de Redes Sociais com sua cor Laranja */
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon {
+    width: 35px;
+    height: 35px;
+    background-color: #ff6600; /* Laranja da marca */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #e65c00;
+}
+
+/* Estilo das Colunas de Links */
+.footer-column h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 25px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #ff6600; /* Hover Laranja */
+}
+
+/* Coluna de Contato com Ícones */
+.contact-info li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.contact-info i {
+    color: #ff6600; /* Ícones em Laranja */
+    margin-top: 3px;
+}
+
+/* Barra de Direitos Autorais */
+.footer-bottom {
+    background-color: #f9f9f9;
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+
+.footer-bottom p {
+    font-size: 0.85rem;
+    color: #888;
+    margin: 0;
+}
+
+.footer-bottom strong {
+    color: #ff6600;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .social-links, .contact-info li {
+        justify-content: center;
+    }
+}
